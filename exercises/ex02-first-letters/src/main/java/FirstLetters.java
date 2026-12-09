@@ -25,7 +25,16 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+        StringBuilder result = new StringBuilder();
+        // The first word starts at index 0. Every other word starts right
+        // after a space, and words are separated by single spaces, so the
+        // character following a space is always the first letter of a word.
+        result.append(words.charAt(0));
+        for (int i = 1; i < words.length(); i++) {
+            if (words.charAt(i - 1) == ' ') {
+                result.append(words.charAt(i));
+            }
+        }
+        return result.toString();
     }
 }
