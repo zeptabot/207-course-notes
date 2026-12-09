@@ -39,7 +39,11 @@ public class Aliasing {
      * @param amount the value to add to each element
      */
     public static void addInPlace(int[] arr, int amount) {
-        // TODO: complete
+        // arr is an alias of the caller's array, so assigning into its slots
+        // changes the array the caller can see.
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = arr[i] + amount;
+        }
     }
 
     /**
@@ -51,7 +55,12 @@ public class Aliasing {
      * @return a new array of the same length, each element increased by amount
      */
     public static int[] addCopy(int[] arr, int amount) {
-        // TODO: complete
-        return new int[1];
+        // Build a brand-new array of the same length and fill it in, reading
+        // from arr but never writing to it.
+        int[] result = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            result[i] = arr[i] + amount;
+        }
+        return result;
     }
 }
